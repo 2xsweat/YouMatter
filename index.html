@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YouMatter, Someone's Always There</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #FFF9F2;
+      --teal: #2A7C6F;
+      --teal-light: #3A9E8E;
+      --teal-dark: #1D5C53;
+      --amber: #E8936A;
+      --amber-light: #F2B08A;
+      --text-dark: #1C2420;
+      --text-mid: #4A5550;
+      --text-light: #8A9E98;
+      --border: rgba(42,124,111,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      background: rgba(250,247,242,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--teal-dark);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--amber); }
+    .nav-pill {
+      background: var(--teal);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* soft background blobs */
+    .hero::before {
+      content: '';
+      position: absolute; top: -20%; left: -10%;
+      width: 60vw; height: 60vw;
+      background: radial-gradient(circle, rgba(42,124,111,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -10%; right: -10%;
+      width: 50vw; height: 50vw;
+      background: radial-gradient(circle, rgba(232,147,106,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: drift 10s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes drift {
+      from { transform: translate(0,0); }
+      to   { transform: translate(3%,3%); }
+    }
+
+    .coming-soon-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1.5px solid var(--teal);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--text-dark);
+      max-width: 820px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-mid);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    /* email form */
+    .waitlist-form {
+      display: flex; gap: 0.75rem; flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+    .waitlist-form input {
+      padding: 0.9rem 1.5rem;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      width: 280px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .waitlist-form input:focus { border-color: var(--teal); }
+    .waitlist-form input::placeholder { color: var(--text-light); }
+    .btn-primary {
+      padding: 0.9rem 2rem;
+      background: var(--teal);
+      color: white;
+      border: none;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); }
+
+    .success-msg {
+      display: none;
+      color: var(--teal);
+      font-weight: 500;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* scroll hint */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.4rem;
+      color: var(--text-light);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.4s forwards;
+    }
+    .scroll-hint .line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--teal-light), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.3; transform: scaleY(0.8); }
+      50%      { opacity: 1;   transform: scaleY(1); }
+    }
+
+    /* ── SHARED SECTION STYLES ── */
+    section { padding: 6rem 1.5rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--teal); }
+
+    /* ── OUR STORY ── */
+    .story { background: white; }
+    .story-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .story-text p {
+      color: var(--text-mid);
+      line-height: 1.85;
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+    .story-text p strong { color: var(--text-dark); font-weight: 600; }
+    .founder-card {
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .founder-card::before {
+      content: '"';
+      font-family: 'DM Serif Display', serif;
+      font-size: 8rem;
+      color: var(--teal);
+      opacity: 0.08;
+      position: absolute;
+      top: -1rem; left: 1.5rem;
+      line-height: 1;
+    }
+    .founder-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--text-dark);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+    .founder-name {
+      font-weight: 600;
+      color: var(--teal);
+      font-size: 0.9rem;
+    }
+    .founder-name span {
+      font-weight: 400;
+      color: var(--text-light);
+      margin-left: 0.5rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how { background: var(--cream); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .step {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .step:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(42,124,111,0.08);
+    }
+    .step-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--teal);
+      opacity: 0.12;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .step-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .step h3 {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+    .step p {
+      color: var(--text-mid);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    /* ── WHY YOUMATTER ── */
+    .why { background: var(--teal-dark); }
+    .why .section-label { color: var(--amber-light); }
+    .why .section-title { color: white; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .why-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: background 0.2s;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.1); }
+    .why-card h3 {
+      color: var(--amber-light);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .why-card p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: white;
+      text-align: center;
+    }
+    .contact .section-title { margin-bottom: 0.75rem; }
+    .contact-sub {
+      color: var(--text-mid);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .btn-outline {
+      display: inline-block;
+      padding: 0.9rem 2.5rem;
+      border: 2px solid var(--teal);
+      color: var(--teal);
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover {
+      background: var(--teal);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--teal); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .story-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .steps { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .waitlist-form input { width: 100%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo" style="display:flex;align-items:center;gap:10px;"><img src="data:image/png;base64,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" style="height:34px;width:34px;border-radius:9px;"/><span style="color:var(--teal-dark);font-family:'DM Serif Display',serif;">You<span style="color:var(--amber);">Matter</span></span></div>
+    <div class="nav-pill">Coming Soon</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="coming-soon-label">Coming Soon</div>
+    <h1 class="hero-headline">
+      Real <em>humans.</em><br/>Real <em>conversations.</em><br/>Real <em>support.</em>
+    </h1>
+    <p class="hero-sub" style="margin-bottom:0.5rem;">
+      You don't need advice. You need someone to listen.
+    </p>
+    <p class="hero-sub">
+      YouMatter connects students with real, trained human listeners, available anytime, anonymous, and affordable.
+    </p>
+    <form class="waitlist-form" onsubmit="handleSignup(event)">
+      <input type="email" id="emailInput" placeholder="Enter your email" required />
+      <button type="submit" class="btn-primary">Join the Waitlist</button>
+    </form>
+    <p class="success-msg" id="successMsg">🌿 You're on the list. We'll reach out soon.</p>
+    <div class="scroll-hint">
+      <div class="line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="story" id="story">
+    <div class="container">
+      <div class="story-inner">
+        <div class="story-text reveal">
+          <div class="section-label">Our Story</div>
+          <h2 class="section-title">Built by a student,<br/><em>for students.</em></h2>
+          <p>
+            I'm a 15-year-old student who looked around and saw the same thing everywhere, 
+            people struggling in silence because <strong>real support felt out of reach.</strong>
+          </p>
+          <p>
+            Therapy costs ₹2,000 to ₹5,000 a session. Forums feel cold. AI chatbots feel hollow. 
+            And sometimes you don't need a diagnosis, <strong>you just need someone to talk to.</strong>
+          </p>
+          <p>
+            That's why I built YouMatter. A platform where struggling students can connect with 
+            trained, empathetic human listeners, at a price that doesn't shut anyone out.
+          </p>
+        </div>
+        <div class="founder-card reveal">
+          <div class="founder-quote">
+            "These students aren't asking for therapy. They're asking for someone to listen. 
+            And right now, nobody's there."
+          </div>
+          <div class="founder-name">
+            YouMatter Founder
+            <span>· Age 15, Aadidev</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">Three steps to feeling<br/><em>less alone.</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <div class="step-icon">🌿</div>
+          <h3>Share how you're feeling</h3>
+          <p>Set your mood and what kind of conversation you need. Anonymous, private, and always on your terms.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <div class="step-icon">🤝</div>
+          <h3>Get matched to a listener</h3>
+          <p>We connect you with a trained, verified listener who fits your mood, by text or voice call.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <div class="step-icon">💬</div>
+          <h3>Just talk</h3>
+          <p>No advice. No judgment. Your listener is there to hear you out, and that's exactly enough.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY YOUMATTER -->
+  <section class="why">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Why YouMatter</div>
+        <h2 class="section-title">Human-first.<br/>By design.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <h3>100% Human Listeners</h3>
+          <p>No bots. No AI. Every listener is a real person trained through our Listener Academy before their first session.</p>
+        </div>
+        <div class="why-card reveal">
+          <h3>Built for Students</h3>
+          <p>Free for 2 sessions a week. Unlimited for less than a pizza a month. Cost is never the reason you don't get support.</p>
+        </div>
+        <div class="why-card reveal">
+          <h3>Always Anonymous</h3>
+          <p>Your name, school, and identity stay private. Show up as yourself, without fear of judgment or exposure.</p>
+        </div>
+        <div class="why-card reveal">
+          <h3>Safety First</h3>
+          <p>Every listener is trained to handle sensitive conversations. Crisis escalation protocols are built into every session.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Questions? Ideas?<br/><em>We'd love to hear.</em></h2>
+        <p class="contact-sub">
+          Whether you're a student, a school, or someone who wants to listen, reach out. 
+          We're building this together.
+        </p>
+        <div class="contact-wrapper">
+          <button class="btn-outline" onclick="toggleDropdown(event)">Contact Us</button>
+          <div class="contact-dropdown" style="display:none; position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:white; border:1.5px solid rgba(42,124,111,0.15); border-radius:16px; padding:12px; min-width:220px; box-shadow:0 8px 32px rgba(0,0,0,0.1); z-index:100;">
+            <div class="dropdown-arrow"></div>
+            <a href="mailto:Aadidev.pathak@gmail.com" class="dropdown-item">
+              <span class="d-icon">✉️</span>
+              <div>
+                <span>Email Us</span>
+                <span class="d-label">Aadidev.pathak@gmail.com</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <strong>YouMatter</strong>. Real humans. Real conversations. Real support.</p>
+    <p style="margin-top:0.4rem;">Built with care by a student, for students everywhere.</p>
+  </footer>
+
+  <script>
+    // Waitlist form
+    function handleSignup(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value;
+      if (email) {
+        document.querySelector('.waitlist-form').style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      }
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+  <script>
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      const dropdown = document.querySelector('.contact-dropdown');
+      dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+    }
+    document.addEventListener('click', function() {
+      document.querySelector('.contact-dropdown').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
